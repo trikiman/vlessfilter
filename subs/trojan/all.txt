@@ -1,2 +1,2 @@
-trojan://d9d02f3e-c877-4a1f-990e-f2418777f745@94.130.237.57:27154?security=none&type=httpupgrade&host=94.130.237.57&path=/Telegram=@AmyraxVPN#%F0%9F%87%A9%F0%9F%87%AA%20%F0%9F%8E%AC%20%5B42.7%20Mbps%5D%20DE%20Germany
-trojan://c48qMRRfLJ3kwD4P_XpgfIq6@3x-sub.linzhonghong.com:443?sni=3x-sub.linzhonghong.com&allowInsecure=1&type=ws&path=%2Ftjbbb7eab89c9a#%F0%9F%87%BA%F0%9F%87%B8%20%F0%9F%8E%AC%20%5B48.1%20Mbps%5D%20US%20United%20States
+trojan://d9d02f3e-c877-4a1f-990e-f2418777f745@94.130.237.57:27154?security=none&type=httpupgrade&host=94.130.237.57&path=/Telegram=@AmyraxVPN#%F0%9F%87%A9%F0%9F%87%AA%20%F0%9F%93%BA%20%5B18.2%20Mbps%5D%20DE%20Germany
+trojan://ha97taa34p3pimbu@nexiateam.totallynotx.com:16797?security=reality&pbk=rGcHrF2B0ERQ9yDK4svP2BvzBUNEYXpx6g_-VodOhCc&headerType=none&fp=chrome&spx=/6506edf51a85e49&type=tcp&sni=i.s-microsoft.com&sid=203c1158a69b#%F0%9F%87%B3%F0%9F%87%B1%20%F0%9F%93%BA%20%5B21.8%20Mbps%5D%20NL%20Netherlands
