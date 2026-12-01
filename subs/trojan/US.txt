@@ -1,1 +1,1 @@
-trojan://c48qMRRfLJ3kwD4P_XpgfIq6@3x-sub.linzhonghong.com:443?sni=3x-sub.linzhonghong.com&allowInsecure=1&type=ws&path=%2Ftjbbb7eab89c9a#%F0%9F%87%BA%F0%9F%87%B8%20%F0%9F%8E%AC%20%5B48.1%20Mbps%5D%20US%20United%20States
+trojan://5DBEA857D0AAD6AF2D056DC38500E67E@12.217.32.106:443?sni=a7x2a06a22.boredgamings.xyz&type=tcp#%F0%9F%87%BA%F0%9F%87%B8%20%F0%9F%8E%AC%20%5B49.8%20Mbps%5D%20US%20United%20States
