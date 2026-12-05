@@ -1,2 +1,2 @@
-trojan://afb659e0-ffab-471e-b682-696f8c5b3c47@t07.emfast.top:8620?type=tcp&security=tls&sni=t07.emfast.top#%F0%9F%87%BA%F0%9F%87%B8%20%F0%9F%93%BA%20%5B16.5%20Mbps%5D%20US%20United%20States
-trojan://afb659e0-ffab-471e-b682-696f8c5b3c47@t06.emfast.top:3756?type=tcp&security=tls&sni=t06.emfast.top#%F0%9F%87%BA%F0%9F%87%B8%20%F0%9F%93%BA%20%5B16.5%20Mbps%5D%20US%20United%20States
+trojan://afb659e0-ffab-471e-b682-696f8c5b3c47@t07.emfast.top:8620?security=tls&insecure=0&headerType=none&type=tcp&allowInsecure=0&sni=t07.emfast.top#%F0%9F%87%BA%F0%9F%87%B8%20%E2%9A%A1%20%5B63.3%20Mbps%5D%20US%20United%20States
+trojan://afb659e0-ffab-471e-b682-696f8c5b3c47@t06.emfast.top:3756?type=tcp&security=tls&sni=t06.emfast.top#%F0%9F%87%BA%F0%9F%87%B8%20%E2%9A%A1%20%5B60.2%20Mbps%5D%20US%20United%20States

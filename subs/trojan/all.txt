@@ -1,2 +1,4 @@
-trojan://afb659e0-ffab-471e-b682-696f8c5b3c47@t07.emfast.top:8620?type=tcp&security=tls&sni=t07.emfast.top#%F0%9F%87%BA%F0%9F%87%B8%20%F0%9F%93%BA%20%5B16.5%20Mbps%5D%20US%20United%20States
-trojan://afb659e0-ffab-471e-b682-696f8c5b3c47@t06.emfast.top:3756?type=tcp&security=tls&sni=t06.emfast.top#%F0%9F%87%BA%F0%9F%87%B8%20%F0%9F%93%BA%20%5B16.5%20Mbps%5D%20US%20United%20States
+trojan://gfVP588mN_WKDUVTnHq18uO7fCdlDW76Wu0Zbd7vtzs@jpk.wentibuxiaobuda.xyz:9443?sni=jpk.wentibuxiaobuda.xyz&type=tcp#%F0%9F%87%AF%F0%9F%87%B5%20%F0%9F%8E%AC%20%5B46.3%20Mbps%5D%20JP%20Japan
+trojan://5U7REMJj-c9nDNYgsn7raMt3hPL4YKPm@46.182.24.216:35251?security=tls&sni=edge-k7n4p9w2.secured-by-tenzo.sbs&alpn=h2%2Chttp%2F1.1&fp=edge#%F0%9F%87%B3%F0%9F%87%B1%20%F0%9F%8E%AC%20%5B32.3%20Mbps%5D%20NL%20Netherlands
+trojan://afb659e0-ffab-471e-b682-696f8c5b3c47@t07.emfast.top:8620?security=tls&insecure=0&headerType=none&type=tcp&allowInsecure=0&sni=t07.emfast.top#%F0%9F%87%BA%F0%9F%87%B8%20%E2%9A%A1%20%5B63.3%20Mbps%5D%20US%20United%20States
+trojan://afb659e0-ffab-471e-b682-696f8c5b3c47@t06.emfast.top:3756?type=tcp&security=tls&sni=t06.emfast.top#%F0%9F%87%BA%F0%9F%87%B8%20%E2%9A%A1%20%5B60.2%20Mbps%5D%20US%20United%20States

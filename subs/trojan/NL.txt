@@ -1,1 +1,1 @@
-trojan://ha97taa34p3pimbu@nexiateam.totallynotx.com:16797?security=reality&pbk=rGcHrF2B0ERQ9yDK4svP2BvzBUNEYXpx6g_-VodOhCc&headerType=none&fp=chrome&spx=/6506edf51a85e49&type=tcp&sni=i.s-microsoft.com&sid=203c1158a69b#%F0%9F%87%B3%F0%9F%87%B1%20%F0%9F%93%BA%20%5B21.8%20Mbps%5D%20NL%20Netherlands
+trojan://5U7REMJj-c9nDNYgsn7raMt3hPL4YKPm@46.182.24.216:35251?security=tls&sni=edge-k7n4p9w2.secured-by-tenzo.sbs&alpn=h2%2Chttp%2F1.1&fp=edge#%F0%9F%87%B3%F0%9F%87%B1%20%F0%9F%8E%AC%20%5B32.3%20Mbps%5D%20NL%20Netherlands
