@@ -1,1 +1,1 @@
-trojan://86b37665aed94eb0e1673363e9ea4b6b@77.216.141.104:2083?security=tls&alpn=h2%2Chttp%2F1.1&insecure=0&headerType=none&fp=firefox&type=tcp&allowInsecure=0&sni=v2.bitfabric.cam#%F0%9F%87%AB%F0%9F%87%B7%20%F0%9F%8E%AC%20%5B37.5%20Mbps%5D%20FR%20France
+trojan://3T6zSwr1A1RXU-ym8BNd-wjRBm5KPV@fr.pipewer.com:8443?security=tls&sni=fr.pipewer.com&alpn=http/1.1&type=tcp&headerType=none#%F0%9F%87%AB%F0%9F%87%B7%20%F0%9F%8E%AC%20%5B55.7%20Mbps%5D%20FR%20France
