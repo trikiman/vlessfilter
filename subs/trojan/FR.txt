@@ -1,1 +1,1 @@
-trojan://3T6zSwr1A1RXU-ym8BNd-wjRBm5KPV@fr.pipewer.com:8443?security=tls&sni=fr.pipewer.com&alpn=http/1.1&type=tcp&headerType=none#%F0%9F%87%AB%F0%9F%87%B7%20%F0%9F%8E%AC%20%5B55.7%20Mbps%5D%20FR%20France
+trojan://3T6zSwr1A1RXU-ym8BNd-wjRBm5KPV@fr.pipewer.com:8443?security=tls&alpn=http%2F1.1&headerType=none&fp=firefox&type=tcp&sni=fr.pipewer.com#%F0%9F%87%AB%F0%9F%87%B7%20%F0%9F%8E%AC%20%5B25.8%20Mbps%5D%20FR%20France
