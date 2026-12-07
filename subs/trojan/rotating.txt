@@ -1,2 +1,0 @@
-trojan://GanNiNiangJiBai-Gun@190.93.246.83:443?host=ganniniang-hahaha.pages.dev&path=/&sni=ganniniang-hahaha.pages.dev&type=ws#%F0%9F%8C%90%20ROTATING
-trojan://e7TTceggMwUMg+aFN:F4@188.114.97.0:443?path=/tr/K6yFgCX8e93ySqOO4K?ed=2560&security=tls&alpn=http/1.1&insecure=0&host=apkd964o1oghltghht0l0of.pages.dev&fp=chrome&type=ws&allowInsecure=0&sni=Apkd964o1oghltGhhT0L0oF.PAGEs.DeV#%F0%9F%8C%90%20ROTATING
