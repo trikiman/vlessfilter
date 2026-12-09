@@ -1,1 +1,1 @@
-trojan://h8dhLh-35rDZgGLgWpDQsZXQ1FUR0vHR@151.115.101.137:443?type=tcp&security=tls&sni=static.24ip.me#%F0%9F%87%B5%F0%9F%87%B1%20%F0%9F%8E%AC%20%5B35.4%20Mbps%5D%20PL%20Poland
+trojan://B-70cy1QP1N_4kLM9gmHoJH6_9Ab4dmg@151.115.101.137:443?security=tls&sni=static.24ip.me&alpn=h2,http/1.1&fp=chrome#%F0%9F%87%B5%F0%9F%87%B1%20%F0%9F%8E%AC%20%5B32.1%20Mbps%5D%20PL%20Poland
