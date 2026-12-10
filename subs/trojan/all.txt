@@ -1,1 +1,2 @@
-trojan://B-70cy1QP1N_4kLM9gmHoJH6_9Ab4dmg@151.115.101.137:443?security=tls&sni=static.24ip.me&alpn=h2,http/1.1&fp=chrome#%F0%9F%87%B5%F0%9F%87%B1%20%F0%9F%8E%AC%20%5B32.1%20Mbps%5D%20PL%20Poland
+trojan://t5ZTZ0bYgRLNmJKv-Wg2wmsMx21s6RhX@78.17.171.140:2053?path=/2fc2ec03a65d451dffa4592d68c43a29?&security=tls&alpn=http/1.1&insecure=0&host=ra-p1.victorycloud.ru&type=ws&allowInsecure=0&sni=ra-p1.victorycloud.ru#%F0%9F%87%B5%F0%9F%87%B1%20%F0%9F%8E%AC%20%5B52.9%20Mbps%5D%20PL%20Poland
+trojan://UX82473651@45.135.228.80:443?security=tls&sni=faithful-lemming.otter826.click#%F0%9F%87%B8%F0%9F%87%AC%20%F0%9F%93%BA%20%5B19.2%20Mbps%5D%20SG%20Singapore
