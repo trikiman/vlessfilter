@@ -1,1 +1,1 @@
-vless://5980f1e1-970c-43b9-b3e8-a8ddd70ceadc@158.220.95.242:443?security=reality&encryption=none&pbk=PCm0k-SvNd00cgNuqqnbCzmwVZd5vkgX2ZLk2_qngRs&headerType=none&fp=chrome&spx=/97e87bd21631e30&type=tcp&flow=xtls-rprx-vision&sni=www.samsung.com&sid=b60a93#%F0%9F%87%AC%F0%9F%87%A7%20%F0%9F%93%BA%20%5B22.7%20Mbps%5D%20GB%20United%20Kingdom
+vless://d300b913-0df9-47f9-a3eb-fec6bb879872@57.129.131.200:4443?path=%2F&security=none&type=tcp#%F0%9F%87%AC%F0%9F%87%A7%20%F0%9F%93%BA%20%5B21.5%20Mbps%5D%20GB%20United%20Kingdom

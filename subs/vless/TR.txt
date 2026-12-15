@@ -1,1 +1,2 @@
-vless://c34a41b6-598f-46ac-bea3-8b39a906f922@87.76.154.28:57231?encryption=none&security=none&type=tcp#%F0%9F%87%B9%F0%9F%87%B7%20%F0%9F%8E%AC%20%5B26.9%20Mbps%5D%20TR%20Turkey
+vless://cc7d7117-bfcc-447a-a985-90549ba4ddb6@trtn.fusetea.ir:4545?mode=auto&path=/&security=reality&encryption=none&pbk=NzBAI3nli7Fb9FwociYTkMlpSF9uWaB2IbtI5glHMDM&fp=chrome&type=xhttp&sni=www.aparat.com&sid=1d1307693a8f18f9#%F0%9F%87%B9%F0%9F%87%B7%20%F0%9F%8E%AC%20%5B27.3%20Mbps%5D%20TR%20Turkey
+vless://699417ca-03e4-4f23-af8e-382df108b395@tr.subscriptionservice.ir:8443?security=&encryption=mlkem768x25519plus.native.0rtt.i-mCIgozdUXjdnvwa_1h7C1tM-A4lq45e1XfJTCQawk&host=play.googleapis.com&headerType=http&type=tcp#%F0%9F%87%B9%F0%9F%87%B7%20%F0%9F%93%BA%20%5B20.8%20Mbps%5D%20TR%20Turkey
