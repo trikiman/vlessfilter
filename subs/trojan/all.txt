@@ -1,1 +1,2 @@
-trojan://UX82473651@45.135.228.80:443?sni=faithful-lemming.otter826.click#%F0%9F%87%B8%F0%9F%87%AC%20%F0%9F%93%BA%20%5B13.5%20Mbps%5D%20SG%20Singapore
+trojan://UX82473651@logical-kodiak.otter826.click:443?mux=1&allowInsecure=1&sni=logical-kodiak.otter826.click#%F0%9F%87%AF%F0%9F%87%B5%20%F0%9F%8E%AC%20%5B33.0%20Mbps%5D%20JP%20Japan
+trojan://6KgFDITwnwyJPqXFRhQO7viuOREWwtYb6WEI1d8dKr8=@31.77.75.78.sslip.io:2087?fp=firefox&pbk=6hEIK6cajbg29_z59ZB6lSm5x_QEtptasuGliBqqHFM&security=reality&sid=01286c23cae74d&sni=31.77.75.78.sslip.io&spx=%2F98ed9109f3076c5&type=tcp#%F0%9F%87%B5%F0%9F%87%B1%20%F0%9F%8E%AC%20%5B27.8%20Mbps%5D%20PL%20Poland
