@@ -1,1 +1,1 @@
-trojan://BU4Sr6jWcc78Eh06srysDwhzc-Than@48.102.218.118:8443?alpn=h2,h3,http/1.1&sni=ru.federal-usa.com#%F0%9F%87%B7%F0%9F%87%BA%20%F0%9F%8E%AC%20%5B38.5%20Mbps%5D%20RU%20Russia
+trojan://4Nbq9qthcWnecVf-cxLsEbjt7vQ7Qy@185.86.145.143:443?security=tls&sni=node229.overgroup.cloud&alpn=h2%2Chttp%2F1.1&fp=firefox&type=tcp#%F0%9F%87%B7%F0%9F%87%BA%20%F0%9F%93%BA%20%5B19.8%20Mbps%5D%20RU%20Russia
