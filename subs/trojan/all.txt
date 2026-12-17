@@ -1,2 +1,1 @@
-trojan://4Nbq9qthcWnecVf-cxLsEbjt7vQ7Qy@185.86.145.143:443?security=tls&sni=node229.overgroup.cloud&alpn=h2%2Chttp%2F1.1&fp=firefox&type=tcp#%F0%9F%87%B7%F0%9F%87%BA%20%F0%9F%93%BA%20%5B19.8%20Mbps%5D%20RU%20Russia
-trojan://dHv013vydkcElOjBP24jhj@107.174.218.92:8443?sni=107.174.218.92&type=tcp#%F0%9F%87%BA%F0%9F%87%B8%20%E2%9A%A1%20%5B75.6%20Mbps%5D%20US%20United%20States
+trojan://dHv013vydkcElOjBP24jhj@107.174.218.92:8443?sni=107.174.218.92&type=tcp#%F0%9F%87%BA%F0%9F%87%B8%20%F0%9F%8E%AC%20%5B51.7%20Mbps%5D%20US%20United%20States
