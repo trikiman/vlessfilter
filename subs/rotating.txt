@@ -1,3 +1,5 @@
 vless://57715fc4-f787-4e90-9eb2-53fa515fbf37@207.65.189.9:443?path=%2F&security=tls&encryption=none&insecure=0&host=spsudu.pages.dev&type=ws&allowInsecure=0&sni=spsudu.pages.dev#%F0%9F%8C%90%20ROTATING
-trojan://ec1fa47d-4eac-4b3f-8cae-4a2982d43e2f@www.wto.org:8443?allowInsecure=1&sni=jiangjc.pages.dev&type=ws&host=jiangjc.pages.dev&path=/#%F0%9F%8C%90%20ROTATING
+ss://MjAyMi1ibGFrZTMtY2hhY2hhMjAtcG9seTEzMDU6MENPTDZPUC9UUTR0RDZjL2htcmJlYzdRNjFnT0RPRXE2UW5XOW1yZ1NLND0=@3.250.78.235:443#%F0%9F%8C%90%20ROTATING
+ss://MjAyMi1ibGFrZTMtY2hhY2hhMjAtcG9seTEzMDU6MEY4R2hIL2pEMjdPaStmYVYweHc0Y05jdjdWVlNhWHI1WldkVXhFZVBoRT0=@3.252.124.239:443#%F0%9F%8C%90%20ROTATING
+ss://MjAyMi1ibGFrZTMtY2hhY2hhMjAtcG9seTEzMDU6MEY4R2hIL2pEMjdPaStmYVYweHc0Y05jdjdWVlNhWHI1WldkVXhFZVBoRT0@54.194.31.254:443#%F0%9F%8C%90%20ROTATING
 ss://YWVzLTI1Ni1nY206RGdNeXdYS3FvakhYZXVYWThoT0phWUdQRmNqd2VDSUplRDVjZGcvY1VVWT0@213.176.92.148:40647#%F0%9F%8C%90%20ROTATING

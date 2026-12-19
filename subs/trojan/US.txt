@@ -1,3 +1,1 @@
-trojan://dHv013vydkcElOjBP24jhj@107.174.218.92:8443?sni=107.174.218.92&type=tcp#%F0%9F%87%BA%F0%9F%87%B8%20%F0%9F%8E%AC%20%5B34.6%20Mbps%5D%20US%20United%20States
-trojan://42611d09-569f-4d3b-ab8b-6114e41e2aa1@us02.node.qixi.best:443?type=ws&path=%2Fdownload&host=us02.node.qixi.best&security=tls&sni=us02.node.qixi.best&fp=firefox#%F0%9F%87%BA%F0%9F%87%B8%20%F0%9F%93%BA%20%5B22.6%20Mbps%5D%20US%20United%20States
-trojan://42611d09-569f-4d3b-ab8b-6114e41e2aa1@us01.node.qixi.best:443?type=ws&path=%2Fdownload&host=us01.node.qixi.best&security=tls&sni=us01.node.qixi.best&fp=firefox#%F0%9F%87%BA%F0%9F%87%B8%20%F0%9F%93%BA%20%5B21.7%20Mbps%5D%20US%20United%20States
+trojan://dHv013vydkcElOjBP24jhj@107.174.218.92:8443?sni=107.174.218.92&amp;type=tcp#%F0%9F%87%BA%F0%9F%87%B8%20%F0%9F%8E%AC%20%5B27.3%20Mbps%5D%20US%20United%20States
