@@ -1,2 +1,2 @@
 vless://57715fc4-f787-4e90-9eb2-53fa515fbf37@207.65.189.9:443?path=%2F&security=tls&encryption=none&insecure=0&host=spsudu.pages.dev&type=ws&allowInsecure=0&sni=spsudu.pages.dev#%F0%9F%8C%90%20ROTATING
-ss://YWVzLTI1Ni1nY206RGdNeXdYS3FvakhYZXVYWThoT0phWUdQRmNqd2VDSUplRDVjZGcvY1VVWT0@213.176.92.148:40647#%F0%9F%8C%90%20ROTATING
+trojan://c08498df-c401-4371-b517-159ccd497137@172.67.128.53:2087?path=/stream/DEVCOP/159ccd497137/loc-0?ed=2048&security=tls&insecure=0&host=vota-hp92.kabe-j644wz.workers.dev&fp=chrome&type=ws&allowInsecure=0&sni=vota-hp92.kabe-j644wz.workers.dev#%F0%9F%8C%90%20ROTATING
