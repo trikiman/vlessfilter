@@ -1,1 +1,1 @@
-trojan://sshs8_6481354771@86.38.247.109:2087?allowInsecure=1&type=tcp&security=tls&fp=chrome&sni=ul-singapore1.09vpn.com&host=?telegram---planb_net---planb_net---planb_net---planb_net#%F0%9F%87%B8%F0%9F%87%AC%20%F0%9F%93%BA%20%5B23.5%20Mbps%5D%20SG%20Singapore
+trojan://UX82473651@45.135.228.80:443?sni=faithful-lemming.otter826.click&type=tcp#%F0%9F%87%B8%F0%9F%87%AC%20%F0%9F%93%BA%20%5B18.1%20Mbps%5D%20SG%20Singapore
