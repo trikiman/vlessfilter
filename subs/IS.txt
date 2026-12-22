@@ -1,3 +1,3 @@
 vless://85cc845e-644c-0045-8288-f0c03c83c1ec@151.236.24.67:8443?encryption=none&type=tcp&flow=xtls-rprx-vision&security=reality&sni=auto.quattro-tech.ru&fp=chrome&pbk=10rVZPoOUP1TlQviIAsQ_jAROX0fRQxH0C92nq_zGQc&sid=43dcff53849b81e6&allowInsecure=1#%F0%9F%87%AE%F0%9F%87%B8%20%F0%9F%8E%AC%20%5B47.5%20mb%5D%20IS%20Iceland
 trojan://p=Xuu4jK_lJ9rOKw5+7BsW798DZ-01cv4S@37.235.49.118:443/?type=tcp&security=tls&sni=37.235.49.118#%F0%9F%87%AE%F0%9F%87%B8%20IS%20Iceland
-ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@45.133.192.254:19999#%F0%9F%87%AE%F0%9F%87%B8%20%F0%9F%93%BA%20%5B18.4%20Mbps%5D%20IS%20Iceland
+ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@45.133.192.254:19999#%F0%9F%87%AE%F0%9F%87%B8%20%F0%9F%8E%AC%20%5B42.3%20Mbps%5D%20IS%20Iceland
