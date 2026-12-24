@@ -4,7 +4,7 @@ milestone: v2.3.0
 milestone_name: subscription-95-in-client
 status: in-progress
 last_updated: "2026-08-20T12:10:00Z"
-last_activity: 2026-08-20 -- v2.2 archived; v2.3 opened. Goal moves the measurement instrument to the operator's own client.
+last_activity: 2026-12-24 -- allcountry: RU-usable subscription built from sources that verify inside Russia; 71/73 alive from the home line (see .planning/notes/2026-12-24-allcountry.md).
 progress:
   total_phases: 5
   completed_phases: 0
@@ -110,6 +110,27 @@ which is also how 33 runs published nothing while reporting green (ALIVE-04).
    jobs measure the previous run's other-protocol data. Not yet in a phase.
 5. **`sources.yaml` working-tree diff** may contain a credentialed URL. NOT
    reviewed, NOT staged. Rotate the token if real.
+
+## 2026-12-24 — allcountry (запрос оператора, обходной путь для цели v2.3)
+
+Оператор: «перенести подписку в гист allcountry; ключи все таймаут; добавить
+новые источники за полгода». Замер с домашней линии (Москва, Iskratelecom),
+харнесс `E:/Projects/General/ru_probe_vless.py`, по одному `xray.exe` на ключ:
+
+| список | живых |
+|---|---|
+| `subs/all.txt` (раннер GitHub) | 1 / 187 |
+| `subs/verified-russia.txt` (RU-датацентр-бридж) | 0 / 154 |
+| SecretSub гист (контроль) | 48 / 73 |
+| BIN-Network catalog/all.txt | 45 / 52 |
+| splate vless.txt | ss 22/22, vless 11/72 |
+
+Добавлено: `scripts/build_allcountry.py` + `.github/workflows/allcountry.yml`
+(cron `13,43 * * * *`), 6 источников в `sources.yaml` (2 enabled), секция в
+README-генераторе. Гист allcountry — 73 ключа, 71/73 живых сразу после заливки.
+Гист из Actions не обновляется: `PUSH_TOKEN` без scope `gist` (HTTP 403).
+
+Подробности и числа — `.planning/notes/2026-12-24-allcountry.md`.
 
 ## Pending Todos (v2.3)
 
