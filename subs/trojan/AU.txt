@@ -1,2 +1,1 @@
-trojan://UX82473651@glad-mallard.otter826.click:443?security=tls&insecure=0&headerType=none&type=tcp&allowInsecure=0&sni=glad-mallard.otter826.click#%F0%9F%87%A6%F0%9F%87%BA%20%F0%9F%8E%AC%20%5B30.9%20Mbps%5D%20AU%20Australia
-trojan://UX82473651@87.121.33.206:443?security=tls&insecure=0&headerType=none&type=tcp&allowInsecure=0&sni=inviting-serval.otter826.click#%F0%9F%87%A6%F0%9F%87%BA%20%F0%9F%93%BA%20%5B15.8%20Mbps%5D%20AU%20Australia
+trojan://UX82473651@glad-mallard.otter826.click:443?type=tcp&security=tls&headerType=none&sni=glad-mallard.otter826.click&insecure=1&allowInsecure=1#%F0%9F%87%A6%F0%9F%87%BA%20%F0%9F%8E%AC%20%5B29.5%20Mbps%5D%20AU%20Australia
