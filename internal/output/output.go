@@ -497,6 +497,16 @@ func buildMultiProtocolReadme(protos []ProtoReadme, generatedAt time.Time) strin
 	b.WriteString("```\nhttps://raw.githubusercontent.com/trikiman/vlessfilter/main/subs/<CC>.txt\n```\n\n")
 	b.WriteString("Rotating exits (all protocols): `subs/rotating.txt`\n\n")
 
+	// Everything above is measured from a GitHub runner (and, for
+	// verified-russia.txt, through an RU datacenter bridge) — both on the
+	// wrong side of TSPU: on 2026-12-24 a Moscow ISP line found 1/187 keys
+	// of subs/all.txt alive.  allcountry.txt is built instead from sources
+	// that verify from inside Russia (scripts/build_allcountry.py).
+	b.WriteString("### Russia-usable subscription (allcountry)\n\n")
+	b.WriteString("Built only from sources that verify their keys from inside Russia, refreshed every 30 min. " +
+		"The lists above are measured from a GitHub runner and are largely dead behind TSPU; this one is not.\n\n")
+	b.WriteString("```\nhttps://raw.githubusercontent.com/trikiman/vlessfilter/main/subs/allcountry.txt\n```\n\n")
+
 	b.WriteString("## Stability filter\n\n")
 	b.WriteString("Many public configs route through proxy chains, load balancers, or Cloudflare Workers — these have **rotating exit countries** (e.g., one connection lands in Sweden, the next in India). Tagging them with a single country would be misleading.\n\n")
 	b.WriteString("Each config's full test history is checked:\n")

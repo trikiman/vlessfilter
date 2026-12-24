@@ -1,0 +1,92 @@
+# allcountry.yml — publish subs/allcountry.txt and keep the "allcountry" gist in sync.
+#
+# Why this exists: refresh.yml measures every candidate from a GitHub runner
+# (US datacenter) and verify-russia.yml measures through an RU *datacenter*
+# bridge.  Both sit on the wrong side of TSPU.  On 2026-12-24 a Moscow ISP
+# line probed every published key with xray-core:
+#
+#     subs/all.txt              1 / 187 alive
+#     subs/verified-russia.txt  0 / 154 alive
+#
+# while the same harness passed 48/73 keys of the operator's SecretSub gist
+# and 45/52 keys of the BIN-Network catalog.  So this workflow does NOT measure:
+# it unions only sources that verify their own keys from inside Russia, and
+# re-runs every 30 minutes so the upstream freshness (20 min - 3 h) carries over.
+#
+# Result of the first build (2026-12-24, Moscow line): 76 / 82 alive
+# (ss 59/59, vless 17/23).
+name: allcountry
+
+on:
+  schedule:
+    - cron: '13,43 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: allcountry
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 1
+          token: ${{ secrets.PUSH_TOKEN || github.token }}
+
+      - name: Build subs/allcountry.txt
+        run: python3 scripts/build_allcountry.py
+
+      - name: Commit and push
+        env:
+          PUSH_TOKEN: ${{ secrets.PUSH_TOKEN }}
+        run: |
+          set -e
+          git config user.name "VlessFilter Bot"
+          git config user.email "vf-bot@noreply.github.com"
+          git add -f subs/allcountry.txt
+          if git diff --cached --quiet; then
+            echo "allcountry: no changes"
+            exit 0
+          fi
+          git commit -m "allcountry: refresh $(date -u +%Y%m%d-%H%M%S)"
+          git fetch origin main
+          git rebase origin/main || {
+            git rebase --abort 2>/dev/null || true
+            git reset --hard origin/main
+            python3 scripts/build_allcountry.py
+            git add -f subs/allcountry.txt
+            git commit -m "allcountry: refresh $(date -u +%Y%m%d-%H%M%S) (forced)" || exit 0
+          }
+          if [ -n "$PUSH_TOKEN" ]; then
+            git push "https://x-access-token:${PUSH_TOKEN}@github.com/${{ github.repository }}.git" HEAD:main
+          else
+            git push origin HEAD:main
+          fi
+
+      - name: Update the allcountry gist
+        env:
+          PUSH_TOKEN: ${{ secrets.PUSH_TOKEN }}
+          GIST_ID: ${{ vars.ALLCOUNTRY_GIST_ID }}
+        run: |
+          if [ -z "$GIST_ID" ]; then
+            echo "no ALLCOUNTRY_GIST_ID repo variable — skipping gist sync"
+            exit 0
+          fi
+          if [ -z "$PUSH_TOKEN" ]; then
+            echo "::warning::no PUSH_TOKEN — cannot touch the gist (needs the gist scope)"
+            exit 0
+          fi
+          python3 - <<'PY' > /tmp/gist-payload.json
+          import json
+          body = open("subs/allcountry.txt", encoding="utf-8").read()
+          print(json.dumps({"description": "allcountry", "files": {"allcountry.txt": {"content": body}}}))
+          PY
+          GH_TOKEN="$PUSH_TOKEN" gh api "gists/${GIST_ID}" -X PATCH --input /tmp/gist-payload.json \
+            --jq '.files["allcountry.txt"].size' \
+            || echo "::warning::gist sync failed (token may lack the gist scope) — repo file is still fresh"

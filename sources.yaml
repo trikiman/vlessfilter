@@ -692,3 +692,50 @@ sources:
     url: https://www.v2nodes.com/subscriptions/country/ru/?key=B128098C26C74AF
     kind: plain
     enabled: true
+
+  # === 2026-12-24: sources found by probing from a Moscow ISP line ===
+  #
+  # Context: subs/all.txt (US-measured) probed 1/187 alive and
+  # subs/verified-russia.txt 0/154 alive from a residential RU line on
+  # 2026-12-24.  The sources below were picked because they verify from
+  # inside Russia themselves.  Rate = keys answering HTTP 204 through
+  # xray-core from that line, 64-key sample or whole file where noted.
+
+  # BIN-Network/Free-VPN-Configs — NAAVI-verified catalog, re-published every
+  # 20 min, entries expire within 24 h.  Whole file (52 keys) tested:
+  # 45/52 alive — ss 27/28, vless 18/23, vmess 0/1.  Data is CC BY 4.0.
+  # Also the first input of subs/allcountry.txt (scripts/build_allcountry.py).
+  - name: binnetwork-all
+    url: https://raw.githubusercontent.com/BIN-Network/Free-VPN-Configs/main/catalog/all.txt
+    kind: plain
+    enabled: true
+
+  # splatedk-web/vless-splate-configs-country — re-tested from Siberia, RU.
+  # Whole file (104 keys): ss 22/22 alive, vless 11/72 alive (15%).
+  - name: splate-vless
+    url: https://raw.githubusercontent.com/splatedk-web/vless-splate-configs-country/main/subscriptions/vless.txt
+    kind: plain
+    enabled: true
+  - name: splate-whitelist
+    url: https://raw.githubusercontent.com/splatedk-web/vless-splate-configs-country/main/subscriptions/whitelist.txt
+    kind: plain
+    # 1266 keys, 1/40 sampled alive — enabled=false until a fuller sample says otherwise
+    enabled: false
+
+  # grisha-seleznev/free-vless-keys-russia — 350 keys, 5/326 alive (2%).
+  - name: grisha-vless-keys
+    url: https://raw.githubusercontent.com/grisha-seleznev/free-vless-keys-russia/main/sub.txt
+    kind: plain
+    enabled: false
+
+  # Andrejewild/vless-free-keys-russia — 20 keys, 1/20 alive (5%).
+  - name: andreew-vless-keys
+    url: https://raw.githubusercontent.com/Andrejewild/vless-free-keys-russia/main/sub.txt
+    kind: plain
+    enabled: false
+
+  # kilib1k/Sabkivpnfree — 1040 keys, 0/40 sampled alive.
+  - name: sabkivpn
+    url: https://raw.githubusercontent.com/kilib1k/Sabkivpnfree/main/subscription.txt
+    kind: plain
+    enabled: false
