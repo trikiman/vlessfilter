@@ -67,3 +67,8 @@
   --no-agent --deliver local`, скрипт `~/.hermes/scripts/sync_allcountry_gist.py`
   тянет repo-raw и обновляет гист через локальный `gh` (keyring, scope gist).
   Ручной прогон: `hermes cron run 25a4d13140d2` → succeeded.
+
+- Слоты `13,43` за 5 циклов подряд не сработали (GitHub дропает расписание
+  нового workflow) → `sync_allcountry_gist.py` теперь сам пересобирает список
+  из апстримов (`build_allcountry.py --out tmp`) и только потом обновляет гист.
+  Замер 12:55 MSK: в гисте 60 ключей, **57/60 живых** (ss 46/47, vless 11/13).
