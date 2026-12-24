@@ -57,3 +57,13 @@
   `https://raw.githubusercontent.com/trikiman/vlessfilter/main/subs/allcountry.txt`.
 - v2.3 (ALIVE-01…07) не переписывалась: цель «≥95% в v2rayN с домашней линии»
   достигнута обходным путём (upstream-verified источники), а не измерением.
+
+## Дополнение (после первого прогона)
+
+- Слот `13,43` в 08:43 UTC в наблюдении не сработал (GitHub задержка/дроп) —
+  добавлен триггер `workflow_run: refresh` как гарантированная подстраховка.
+- Синк гиста закрыт без человека: Hermes-cron `allcountry-gist-sync`
+  (`25a4d13140d2`), `hermes cron create "every 30m" --script sync_allcountry_gist.py
+  --no-agent --deliver local`, скрипт `~/.hermes/scripts/sync_allcountry_gist.py`
+  тянет repo-raw и обновляет гист через локальный `gh` (keyring, scope gist).
+  Ручной прогон: `hermes cron run 25a4d13140d2` → succeeded.

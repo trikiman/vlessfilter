@@ -20,6 +20,12 @@ name: allcountry
 on:
   schedule:
     - cron: '13,43 * * * *'
+  workflow_run:
+    # GitHub drops a large share of scheduled slots under load (measured in
+    # this repo: 72% of */30 slots never created a run) — hook the 4-hourly
+    # refresh as a guaranteed extra trigger.
+    workflows: ['refresh']
+    types: [completed]
   workflow_dispatch:
 
 concurrency:
