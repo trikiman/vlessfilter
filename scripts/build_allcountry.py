@@ -1,38 +1,45 @@
 #!/usr/bin/env python3
 """Build `subs/allcountry.txt` — the subscription that works from a Russian
-residential line.
+residential line, with human-readable labels.
 
 Why this file exists
 --------------------
 `refresh.yml` measures every candidate from a GitHub runner (US datacenter) and
-`verify-russia.yml` measures through an RU *datacenter* bridge.  Both sit on
-the wrong side of TSPU: on 2026-12-24 a Moscow ISP line (Iskratelecom) probed
-with xray-core per key gave
+`verify-russia.yml` through an RU *datacenter* bridge.  Both sit on the wrong
+side of TSPU: on 2026-12-24 a Moscow ISP line probed with xray-core per key gave
 
     subs/all.txt              1 / 187 alive
     subs/verified-russia.txt  0 / 154 alive
 
 while the same harness passed 48/73 keys of the operator's SecretSub gist and
-45/52 keys of the BIN-Network catalog.  So the pipeline optimises for the wrong
-side of the border.
+45/52 keys of the BIN-Network catalog.  So this list unions only sources that
+verify their own keys from inside Russia.
 
-What this script does
----------------------
-Unions only sources that verify their own keys from inside Russia, per-source
-protocol allow-list (measured, not guessed), dedupes by endpoint and writes a
-plain URI list.  No measurement happens here — upstream does it and re-publishes
-every 20 min - 3 h, and `allcountry.yml` re-runs this script every 30 min.
+Two modes
+---------
+* default (CI, no measuring): union of the sources, geo from the exit host IP
+  (ip-api.com batch), label `🇩🇪 Germany · vless · ✓ BIN 06:13Z`, sorted by
+  country then host.
+* `--probes probe.json` (local, from ru_probe_vless.py + enrich_alive_geo.py):
+  keeps only keys that answered from the operator's line, label carries the
+  measured delay `🇩🇪 Germany · 87 ms · vless`, sorted by country then delay.
+  This is what the "allcountry" gist holds.
 
-Measured on the Moscow line, 2026-12-24 (64-key sample per list in probes):
-  * BIN-Network/Free-VPN-Configs  catalog/all.txt   ss 27/28, vless 18/23
+Measured on the Moscow line, 2026-12-24 (whole files where noted):
+  * BIN-Network/Free-VPN-Configs  catalog/all.txt       ss 27/28, vless 18/23
   * splatedk-web/vless-splate...  subscriptions/vless.txt  ss 22/22, vless 11/72
+  * igareck / morpheus / sabkivpn / grisha / andreew / splate-whitelist: 13/3250
 Credits: BIN Network catalog is CC BY 4.0.
 """
 from __future__ import annotations
 
 import argparse
+import json
+import os
 import re
 import sys
+import time
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -42,22 +49,64 @@ OUT = ROOT / "subs" / "allcountry.txt"
 # (label, url, allowed schemes).  The allow-list is the measurement: a source
 # can be solid in one protocol and useless in another.
 SOURCES: list[tuple[str, str, set[str]]] = [
-    ("BIN-Network catalog",
+    ("BIN",
      "https://raw.githubusercontent.com/BIN-Network/Free-VPN-Configs/main/catalog/all.txt",
      {"ss", "vless", "vmess", "trojan"}),
-    ("splate vless.txt",
+    ("splate",
      "https://raw.githubusercontent.com/splatedk-web/vless-splate-configs-country/main/subscriptions/vless.txt",
-     {"ss"}),
+     {"ss", "vless"}),
 ]
 
-SCHEME_ORDER = {"ss": 0, "vless": 1, "trojan": 2, "vmess": 3}
+VERIFIED_RE = re.compile(r"(BIN\s*✓\s*verified)\s+(\d{2}\.\d{2})\s+(\d{2}:\d{2})", re.I)
+FAILED_SOURCES: list[str] = []
 ENDPOINT_RE = re.compile(r"@([^:/?#]+):(\d+)")
 
 
+CACHE_PATH = Path(os.environ.get("ALLCOUNTRY_CACHE", "")) if os.environ.get("ALLCOUNTRY_CACHE") else None
+
+
+def _cache_load() -> dict:
+    if not CACHE_PATH or not CACHE_PATH.is_file():
+        return {}
+    try:
+        return json.loads(CACHE_PATH.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return {}
+
+
+def _cache_save(cache: dict) -> None:
+    if not CACHE_PATH:
+        return
+    try:
+        CACHE_PATH.parent.mkdir(parents=True, exist_ok=True)
+        CACHE_PATH.write_text(json.dumps(cache), encoding="utf-8")
+    except Exception:  # noqa: BLE001
+        pass
+
+
 def fetch(url: str, timeout: int = 40) -> str:
-    req = urllib.request.Request(url, headers={"User-Agent": "vlessfilter-allcountry/1.0"})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read().decode("utf-8", "replace")
+    """GET a source list.  raw.githubusercontent answers 503 "Backend.max_conn
+    reached" when several fetches overlap from one IP, so retry with a pause,
+    then fall back to the last good copy kept in ALLCOUNTRY_CACHE."""
+    req = urllib.request.Request(url, headers={"User-Agent": "vlessfilter-allcountry/1.1"})
+    last = None
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                body = r.read().decode("utf-8", "replace")
+            cache = _cache_load()
+            cache[url] = {"ts": int(time.time()), "body": body[:4_000_000]}
+            _cache_save(cache)
+            return body
+        except Exception as e:  # noqa: BLE001
+            last = e
+            time.sleep(3 * (attempt + 1))
+    cached = _cache_load().get(url)
+    if cached and int(time.time()) - cached.get("ts", 0) < 12 * 3600:
+        print(f"::warning::using cached copy for {url} (age "
+              f"{(int(time.time()) - cached['ts']) // 60} min)", file=sys.stderr)
+        return cached["body"]
+    raise last  # type: ignore[misc]
 
 
 def endpoint(link: str) -> str:
@@ -69,22 +118,78 @@ def endpoint(link: str) -> str:
     return ""
 
 
-def main() -> int:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default=str(OUT))
-    ap.add_argument("--dry-run", action="store_true")
-    a = ap.parse_args()
+def host_only(link: str) -> str:
+    ep = endpoint(link)
+    return ep.rsplit(":", 1)[0] if ep else ""
 
-    seen: dict[str, str] = {}
-    per_source: list[str] = []
+
+def flag(cc: str) -> str:
+    cc = (cc or "").upper()
+    if len(cc) != 2 or not cc.isalpha():
+        return "🏳"
+    return "".join(chr(0x1F1E6 + ord(c) - 65) for c in cc)
+
+
+def geo_batch(hosts: list[str]) -> dict[str, tuple[str, str]]:
+    """ip-api.com batch lookup (<=100 per request) -> {host: (cc, country)}."""
+    out: dict[str, tuple[str, str]] = {}
+    hosts = [h for h in dict.fromkeys(hosts) if h]
+    for i in range(0, len(hosts), 100):
+        chunk = hosts[i:i + 100]
+        body = json.dumps([{"query": h, "fields": "status,country,countryCode,query"}
+                           for h in chunk]).encode()
+        req = urllib.request.Request("http://ip-api.com/batch", data=body,
+                                     headers={"Content-Type": "application/json",
+                                              "User-Agent": "vlessfilter-allcountry/1.1"})
+        try:
+            with urllib.request.urlopen(req, timeout=40) as r:
+                data = json.loads(r.read().decode("utf-8", "replace"))
+        except Exception as e:  # noqa: BLE001 - geo is decoration, not the filter
+            print(f"::warning::ip-api batch failed: {e}", file=sys.stderr)
+            continue
+        for row in data:
+            if row.get("status") == "success":
+                out[row.get("query", "")] = (row.get("countryCode", ""), row.get("country", ""))
+    return out
+
+
+def upstream_tag(label: str, raw: str) -> str:
+    m = VERIFIED_RE.search(raw)
+    if m:
+        return f"✓ {label} {m.group(3)}Z"
+    return f"✓ {label}"
+
+
+def build_from_probes(probes_path: str) -> list[dict]:
+    rows = json.load(open(probes_path, encoding="utf-8"))
+    out, seen = [], set()
+    for r in rows:
+        if r.get("delay_ms", -1) <= 0:
+            continue
+        bare = r["link"].split("#", 1)[0]
+        if bare in seen:
+            continue
+        seen.add(bare)
+        cc = (r.get("geo") or "").upper()
+        if cc in ("", "??"):
+            cc, name = "", "Unknown"
+        else:
+            name = r.get("country") or cc
+        out.append({"bare": bare, "cc": cc, "name": name,
+                    "delay": r["delay_ms"], "scheme": r["scheme"], "tag": ""})
+    return out
+
+
+def build_from_sources() -> list[dict]:
+    hosts, per_source = [], []
     for label, url, allowed in SOURCES:
         try:
             body = fetch(url)
-        except Exception as e:  # noqa: BLE001 — one dead source must not sink the run
-            per_source.append(f"{label}: FETCH FAILED ({e})")
+        except Exception as e:  # noqa: BLE001 - one dead source must not sink the run
+            FAILED_SOURCES.append(label)
             print(f"::warning::allcountry source failed: {label}: {e}", file=sys.stderr)
             continue
-        total = kept = 0
+        kept = 0
         for line in body.splitlines():
             link = line.strip()
             if "://" not in link:
@@ -92,38 +197,73 @@ def main() -> int:
             scheme = link.split("://", 1)[0].lower()
             if scheme not in allowed:
                 continue
-            total += 1
-            bare = link.split("#", 1)[0]  # remarks differ per upstream; drop them
-            ep = endpoint(bare)
-            if not ep:
+            bare = link.split("#", 1)[0]
+            if not endpoint(bare):
                 continue
-            # Dedupe on the full config, not on host:port — several upstream
-            # lines reuse one host with a different cipher/password (the
-            # splate SS list puts 22 links on 10 endpoints), and only one of
-            # them may be the live credential.
-            if bare in seen:
-                continue
-            seen[bare] = bare
+            raw = urllib.parse.unquote(link.split("#", 1)[1]) if "#" in link else ""
+            per_source.append({"bare": bare, "scheme": scheme, "label": label,
+                               "tag": upstream_tag(label, raw)})
+            hosts.append(host_only(bare))
             kept += 1
-        per_source.append(f"{label}: {kept} kept / {total} lines")
+        print(f"  {label}: {kept} links")
+    geo = geo_batch(hosts)
 
-    if not seen:
+    # Dedupe on the full config, not on host:port — several upstream lines
+    # reuse one host with a different cipher/password (splate puts 22 SS links
+    # on 10 endpoints), and only one of them may be the live credential.
+    out, seen = [], set()
+    for row in per_source:
+        key = row["bare"]
+        if key in seen:
+            continue
+        seen.add(key)
+        cc, name = geo.get(host_only(row["bare"]), ("", ""))
+        out.append({"bare": key, "cc": cc, "name": name or "Unknown", "delay": 0,
+                    "scheme": row["scheme"], "tag": row["tag"]})
+    return out
+
+
+def render(items: list[dict]) -> str:
+    # sort: country name, then measured delay (or host when unmeasured)
+    items = sorted(items, key=lambda x: (x["name"] in ("", "?", "??", "Unknown") and "~" or x["name"],
+                                         x["delay"] or 10 ** 9, x["bare"]))
+    lines = []
+    for i in items:
+        parts = [f"{flag(i['cc'])} {i['cc']} {i['name']}".strip() if i["cc"] else f"🏳 {i['name']}"]
+        if i["delay"]:
+            parts.append(f"{i['delay']} ms")
+        parts.append(i["scheme"])
+        if i.get("tag"):
+            parts.append(i["tag"])
+        lines.append(i["bare"] + "#" + urllib.parse.quote(" · ".join(parts)))
+    return "\n".join(lines) + "\n"
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default=str(OUT))
+    ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--probes", help="probe json from ru_probe_vless.py (+geo)")
+    a = ap.parse_args()
+
+    items = build_from_probes(a.probes) if a.probes else build_from_sources()
+    if not a.probes and FAILED_SOURCES:
+        print(f"allcountry: source(s) failed: {', '.join(FAILED_SOURCES)} — "
+              "refusing to overwrite", file=sys.stderr)
+        return 1
+    if not items:
         print("no configs collected — refusing to overwrite", file=sys.stderr)
         return 1
-
-    def sort_key(l: str):
-        scheme = l.split("://", 1)[0].lower()
-        return (SCHEME_ORDER.get(scheme, 9), endpoint(l))
-
-    out = "\n".join(sorted(seen.values(), key=sort_key)) + "\n"
+    text = render(items)
     if not a.dry_run:
         Path(a.out).parent.mkdir(parents=True, exist_ok=True)
-        Path(a.out).write_text(out, encoding="utf-8")
+        Path(a.out).write_text(text, encoding="utf-8")
 
-    print("allcountry sources:")
-    for line in per_source:
-        print("  " + line)
-    print(f"allcountry: {len(seen)} unique configs -> {a.out}")
+    cc: dict[str, int] = {}
+    for i in items:
+        cc[i["cc"] or "??"] = cc.get(i["cc"] or "??", 0) + 1
+    print(f"allcountry: {len(items)} configs, {len(cc)} countries -> {a.out}")
+    print("  " + ", ".join(f"{k}:{v}" for k, v in sorted(cc.items(), key=lambda t: -t[1])[:20]))
     return 0
 
 
