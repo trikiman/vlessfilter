@@ -64,6 +64,26 @@ SOURCES: list[tuple[str, str, set[str]]] = [
     ("0xradikal",
      "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/top100.txt",
      {"ss", "vless", "vmess", "trojan"}),
+    # --- repos discovered by the 2026-12-25 sweep of 587 new GitHub repos
+    # (created after 2026-06-01); full-file probe from the Moscow line ---
+    ("tjtamx",                      # 10/26 alive (ss)
+     "https://raw.githubusercontent.com/ChieftainDisconnect/tjtamx/main/catalog/all.txt",
+     {"ss", "vless", "vmess", "trojan"}),
+    ("crhopper",                    # 17/49 alive (ss 15, vless 2)
+     "https://raw.githubusercontent.com/Agumuzi/crhopper/main/CR-Hopper.txt",
+     {"ss", "vless", "vmess", "trojan"}),
+    ("v2rayagsub",                  # 20/60 alive (vless!) — 33%
+     "https://raw.githubusercontent.com/alireza-spec/V2rayAGsub/main/sub.txt",
+     {"ss", "vless", "vmess", "trojan"}),
+    ("mikasa-sub",                  # 15/100 alive (ss)
+     "https://raw.githubusercontent.com/Mikasa8051/v2ray-auto-sub/main/sub.txt",
+     {"ss", "vless", "vmess", "trojan"}),
+    ("nichecer",                    # 8/61 alive (vless 3, ss 5)
+     "https://raw.githubusercontent.com/nichecer/v2ray-node-share/main/sub.txt",
+     {"ss", "vless", "vmess", "trojan"}),
+    ("proxyrift",                   # 9/156 alive (vless 5, ss 4)
+     "https://raw.githubusercontent.com/rekt0ro/ProxyRift/main/subscriptions/light.txt",
+     {"ss", "vless", "vmess", "trojan"}),
 ]
 
 VERIFIED_RE = re.compile(r"(BIN\s*✓\s*verified)\s+(\d{2}\.\d{2})\s+(\d{2}:\d{2})", re.I)
@@ -117,6 +137,19 @@ def fetch(url: str, timeout: int = 40) -> str:
               f"{(int(time.time()) - cached['ts']) // 60} min)", file=sys.stderr)
         return cached["body"]
     raise last  # type: ignore[misc]
+
+
+def decode_body(body: str) -> str:
+    """Subscriptions often ship as base64 (splate, mikasa, nichecer)."""
+    if "://" in body[:4000]:
+        return body
+    import base64
+    raw = "".join(body.split())
+    try:
+        dec = base64.b64decode(raw + "=" * (-len(raw) % 4)).decode("utf-8", "replace")
+    except Exception:  # noqa: BLE001
+        return body
+    return dec if "://" in dec else body
 
 
 def endpoint(link: str) -> str:
@@ -200,7 +233,7 @@ def build_from_sources() -> list[dict]:
             print(f"::warning::allcountry source failed: {label}: {e}", file=sys.stderr)
             continue
         kept = 0
-        for line in body.splitlines():
+        for line in decode_body(body).splitlines():
             link = line.strip()
             if "://" not in link:
                 continue

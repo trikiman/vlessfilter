@@ -739,3 +739,43 @@ sources:
     url: https://raw.githubusercontent.com/kilib1k/Sabkivpnfree/main/subscription.txt
     kind: plain
     enabled: false
+
+  # === 2026-12-25: sweep of 587 new GitHub repos (created after 2026-06-01) ===
+  # 318 were active, 159 had subscription files, 16 had keys alive from the
+  # Moscow line.  Yield = alive / whole file probed from that line.
+  - name: tjtamx
+    url: https://raw.githubusercontent.com/ChieftainDisconnect/tjtamx/main/catalog/all.txt
+    kind: plain
+    enabled: true            # 10/26 alive (ss)
+  - name: crhopper
+    url: https://raw.githubusercontent.com/Agumuzi/crhopper/main/CR-Hopper.txt
+    kind: plain
+    enabled: true            # 17/49 alive (ss 15, vless 2)
+  - name: v2rayagsub
+    url: https://raw.githubusercontent.com/alireza-spec/V2rayAGsub/main/sub.txt
+    kind: plain
+    enabled: true            # 20/60 alive (vless)
+  - name: mikasa-sub
+    url: https://raw.githubusercontent.com/Mikasa8051/v2ray-auto-sub/main/sub.txt
+    kind: plain
+    enabled: true            # 15/100 alive (ss); body is base64 — decode before parse
+  - name: nichecer-node-share
+    url: https://raw.githubusercontent.com/nichecer/v2ray-node-share/main/sub.txt
+    kind: plain
+    enabled: true            # 8/61 alive (vless 3, ss 5); base64 body
+  - name: proxyrift-light
+    url: https://raw.githubusercontent.com/rekt0ro/ProxyRift/main/subscriptions/light.txt
+    kind: plain
+    enabled: true            # 9/156 alive (vless 5, ss 4)
+  - name: miravyndev-lobby
+    url: https://raw.githubusercontent.com/miravyndev/lobby-configs/main/sub.txt
+    kind: plain
+    enabled: false           # 5/74 alive (ss)
+  - name: pony-nodes
+    url: https://raw.githubusercontent.com/ma-1003/pony-nodes/main/sub.txt
+    kind: plain
+    enabled: false           # 5/79 alive (ss)
+  - name: rzashakeri-v2ray
+    url: https://raw.githubusercontent.com/rzashakeri/v2ray-configs/main/sub.txt
+    kind: plain
+    enabled: false           # 5/129 alive (ss)
