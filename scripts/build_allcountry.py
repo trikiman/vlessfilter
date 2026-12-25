@@ -68,6 +68,7 @@ SOURCES: list[tuple[str, str, set[str]]] = [
 
 VERIFIED_RE = re.compile(r"(BIN\s*✓\s*verified)\s+(\d{2}\.\d{2})\s+(\d{2}:\d{2})", re.I)
 FAILED_SOURCES: list[str] = []
+STAMP: str = ""  # local time of the measurement, e.g. "18:03"; set by the caller
 ENDPOINT_RE = re.compile(r"@([^:/?#]+):(\d+)")
 
 
@@ -242,8 +243,9 @@ def render(items: list[dict]) -> str:
         if i["delay"]:
             parts.append(f"{i['delay']} ms")
         parts.append(i["scheme"])
-        if i.get("tag"):
-            parts.append(i["tag"])
+        tag = i.get("tag") or (f"✓ {STAMP}" if STAMP else "")
+        if tag:
+            parts.append(tag)
         lines.append(i["bare"] + "#" + urllib.parse.quote(" · ".join(parts)))
     return "\n".join(lines) + "\n"
 
