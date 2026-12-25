@@ -55,6 +55,15 @@ SOURCES: list[tuple[str, str, set[str]]] = [
     ("splate",
      "https://raw.githubusercontent.com/splatedk-web/vless-splate-configs-country/main/subscriptions/vless.txt",
      {"ss", "vless"}),
+    # same repo, the "AI (Gemini + ChatGPT)" bundle — probed 24/34 alive from
+    # the Moscow line on 2026-12-25 (ss 26 + vless 8)
+    ("splate-ai",
+     "https://raw.githubusercontent.com/splatedk-web/vless-splate-configs-country/main/subscriptions/ai.txt",
+     {"ss", "vless", "vmess", "trojan"}),
+    # 0xRadikal daily top-100: 3/100 alive on the same probe — cheap to add
+    ("0xradikal",
+     "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/top100.txt",
+     {"ss", "vless", "vmess", "trojan"}),
 ]
 
 VERIFIED_RE = re.compile(r"(BIN\s*✓\s*verified)\s+(\d{2}\.\d{2})\s+(\d{2}:\d{2})", re.I)
