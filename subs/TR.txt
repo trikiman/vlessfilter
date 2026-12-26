@@ -4,4 +4,4 @@ vmess://eyJ2IjogbnVsbCwgInBzIjogIlx1ZDgzZFx1ZGQyNUpvaW4rVGVsZWdyYW06QEZhcmFoX1ZQ
 trojan://d7563108-615c-4338-a7bd-77f359869a4a@sclass-b1.catcat321.com:20027?security=tls&sni=hk.catxstar.com&fp=chrome&type=tcp&headerType=none#%F0%9F%87%B9%F0%9F%87%B7%20%F0%9F%8E%AC%20%5B27.2%20Mbps%5D%20TR%20Turkey
 trojan://d7563108-615c-4338-a7bd-77f359869a4a@157.254.38.210:20028?sni=hk.catxstar.com&allowInsecure=1#%F0%9F%87%B9%F0%9F%87%B7%20%F0%9F%93%BA%20%5B14.1%20Mbps%5D%20TR%20Turkey
 trojan://d7563108-615c-4338-a7bd-77f359869a4a@sclass-b1.catcat321.com:20028?security=tls&sni=hk.catxstar.com&fp=chrome&type=tcp&headerType=none#%F0%9F%87%B9%F0%9F%87%B7%20%F0%9F%93%BA%20%5B14.0%20Mbps%5D%20TR%20Turkey
-ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@168.222.66.9:19999#%F0%9F%87%B9%F0%9F%87%B7%20%F0%9F%8E%AC%20%5B25.8%20Mbps%5D%20TR%20Turkey
+ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@168.222.66.9:19999#%F0%9F%87%B9%F0%9F%87%B7%20%F0%9F%93%BA%20%5B17.8%20Mbps%5D%20TR%20Turkey
