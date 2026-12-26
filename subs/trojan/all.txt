@@ -1,1 +1,2 @@
-trojan://dHv013vydkcElOjBP24jhj@107.174.218.92:8443?sni=107.174.218.92&fp=chrome&type=tcp&path=/&security=tls#%F0%9F%87%BA%F0%9F%87%B8%20%E2%9A%A1%20%5B136.0%20Mbps%5D%20US%20United%20States
+trojan://sshs8_6481354771@86.38.247.109:2087?security=tls&sni=ul-singapore1.09vpn.com&fp=chrome&type=tcp&headerType=none&path=%2f#%F0%9F%87%B8%F0%9F%87%AC%20%F0%9F%8E%AC%20%5B25.2%20Mbps%5D%20SG%20Singapore
+trojan://UX82473651@45.135.228.80:443?sni=faithful-lemming.otter826.click#%F0%9F%87%B8%F0%9F%87%AC%20%F0%9F%93%BA%20%5B15.3%20Mbps%5D%20SG%20Singapore
