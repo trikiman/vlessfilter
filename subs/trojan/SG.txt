@@ -1,2 +1,1 @@
-trojan://sshs8_6481354771@86.38.247.109:2087?security=tls&sni=ul-singapore1.09vpn.com&fp=chrome&type=tcp&headerType=none&path=%2f#%F0%9F%87%B8%F0%9F%87%AC%20%F0%9F%8E%AC%20%5B25.2%20Mbps%5D%20SG%20Singapore
-trojan://UX82473651@45.135.228.80:443?sni=faithful-lemming.otter826.click#%F0%9F%87%B8%F0%9F%87%AC%20%F0%9F%93%BA%20%5B15.3%20Mbps%5D%20SG%20Singapore
+trojan://UX82473651@45.135.228.80:443?sni=faithful-lemming.otter826.click&peer=faithful-lemming.otter826.click&security=tls#%F0%9F%87%B8%F0%9F%87%AC%20%F0%9F%93%BA%20%5B18.5%20Mbps%5D%20SG%20Singapore
