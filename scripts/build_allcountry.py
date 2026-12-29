@@ -49,45 +49,35 @@ OUT = ROOT / "subs" / "allcountry.txt"
 # (label, url, allowed schemes).  The allow-list is the measurement: a source
 # can be solid in one protocol and useless in another.
 SOURCES: list[tuple[str, str, set[str]]] = [
-    ("BIN",
-     "https://raw.githubusercontent.com/BIN-Network/Free-VPN-Configs/main/catalog/all.txt",
-     {"ss", "vless", "vmess", "trojan"}),
-    ("splate",
+    # BIN-Network/Free-VPN-Configs was the best source (45/52 alive on 24.12) but
+    # the repo went 404 around 2026-12-27 — replaced by the sources below.
+    # Re-probed from the Moscow line 2026-12-29 (sample alive/total):
+    ("splate",                      # 16/25
      "https://raw.githubusercontent.com/splatedk-web/vless-splate-configs-country/main/subscriptions/vless.txt",
      {"ss", "vless"}),
-    # same repo, the "AI (Gemini + ChatGPT)" bundle — probed 24/34 alive from
-    # the Moscow line on 2026-12-25 (ss 26 + vless 8)
-    ("splate-ai",
+    ("splate-ai",                   # 12/25
      "https://raw.githubusercontent.com/splatedk-web/vless-splate-configs-country/main/subscriptions/ai.txt",
      {"ss", "vless", "vmess", "trojan"}),
-    # 0xRadikal daily top-100: 3/100 alive on the same probe — cheap to add
-    ("0xradikal",
-     "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/top100.txt",
-     {"ss", "vless", "vmess", "trojan"}),
-    # --- repos discovered by the 2026-12-25 sweep of 587 new GitHub repos
-    # (created after 2026-06-01); full-file probe from the Moscow line ---
-    ("tjtamx",                      # 10/26 alive (ss)
-     "https://raw.githubusercontent.com/ChieftainDisconnect/tjtamx/main/catalog/all.txt",
-     {"ss", "vless", "vmess", "trojan"}),
-    ("crhopper",                    # 17/49 alive (ss 15, vless 2)
+    ("crhopper",                    # 14/22
      "https://raw.githubusercontent.com/Agumuzi/crhopper/main/CR-Hopper.txt",
      {"ss", "vless", "vmess", "trojan"}),
-    ("v2rayagsub",                  # 20/60 alive (vless!) — 33%
+    ("v2rayagsub",                  # 13/25
      "https://raw.githubusercontent.com/alireza-spec/V2rayAGsub/main/sub.txt",
      {"ss", "vless", "vmess", "trojan"}),
-    ("mikasa-sub",                  # 15/100 alive (ss)
-     "https://raw.githubusercontent.com/Mikasa8051/v2ray-auto-sub/main/sub.txt",
+    ("tjtamx",                      # 7/25
+     "https://raw.githubusercontent.com/ChieftainDisconnect/tjtamx/main/catalog/all.txt",
      {"ss", "vless", "vmess", "trojan"}),
-    ("nichecer",                    # 8/61 alive (vless 3, ss 5)
-     "https://raw.githubusercontent.com/nichecer/v2ray-node-share/main/sub.txt",
+    ("0xradikal",                   # 2/25
+     "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/top100.txt",
      {"ss", "vless", "vmess", "trojan"}),
-    ("proxyrift",                   # 9/156 alive (vless 5, ss 4)
+    ("proxyrift",                   # 2/25
      "https://raw.githubusercontent.com/rekt0ro/ProxyRift/main/subscriptions/light.txt",
      {"ss", "vless", "vmess", "trojan"}),
 ]
 
 VERIFIED_RE = re.compile(r"(BIN\s*✓\s*verified)\s+(\d{2}\.\d{2})\s+(\d{2}:\d{2})", re.I)
 FAILED_SOURCES: list[str] = []
+MIN_ITEMS = 40  # below this the file is not published (a shrinking union)
 STAMP: str = ""  # local time of the measurement, e.g. "18:03"; set by the caller
 ENDPOINT_RE = re.compile(r"@([^:/?#]+):(\d+)")
 
@@ -185,7 +175,8 @@ def geo_batch(hosts: list[str]) -> dict[str, tuple[str, str]]:
                                      headers={"Content-Type": "application/json",
                                               "User-Agent": "vlessfilter-allcountry/1.1"})
         try:
-            with urllib.request.urlopen(req, timeout=40) as r:
+            # GH runners could not reach ip-api.com (4 x 40 s timeouts, run 52432354507)
+            with urllib.request.urlopen(req, timeout=10) as r:
                 data = json.loads(r.read().decode("utf-8", "replace"))
         except Exception as e:  # noqa: BLE001 - geo is decoration, not the filter
             print(f"::warning::ip-api batch failed: {e}", file=sys.stderr)
@@ -292,11 +283,11 @@ def main() -> int:
 
     items = build_from_probes(a.probes) if a.probes else build_from_sources()
     if not a.probes and FAILED_SOURCES:
-        print(f"allcountry: source(s) failed: {', '.join(FAILED_SOURCES)} — "
-              "refusing to overwrite", file=sys.stderr)
-        return 1
-    if not items:
-        print("no configs collected — refusing to overwrite", file=sys.stderr)
+        print(f"::warning::allcountry source(s) failed: {', '.join(FAILED_SOURCES)}; "
+              f"continuing with {len(items)} configs", file=sys.stderr)
+    if len(items) < MIN_ITEMS:
+        print(f"allcountry: only {len(items)} configs (< {MIN_ITEMS}) — refusing to overwrite",
+              file=sys.stderr)
         return 1
     text = render(items)
     if not a.dry_run:
