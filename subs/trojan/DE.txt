@@ -1,2 +1,2 @@
-trojan://hgjkkjk66-vpnjantit.com@be1.vpnjantit.com:8443?security=tls&sni=be1.vpnjantit.com&type=tcp&headerType=none#%F0%9F%87%A9%F0%9F%87%AA%20%F0%9F%8E%AC%20%5B48.3%20Mbps%5D%20DE%20Germany
-trojan://hgjkkjk66-vpnjantit.com@13.143.171.36:8443?security=tls&sni=be1.vpnjantit.com&type=tcp&headerType=none#%F0%9F%87%A9%F0%9F%87%AA%20%F0%9F%8E%AC%20%5B41.1%20Mbps%5D%20DE%20Germany
+trojan://hgjkkjk66-vpnjantit.com@be1.vpnjantit.com:8443?security=tls&sni=be1.vpnjantit.com&type=tcp&headerType=none#%F0%9F%87%A9%F0%9F%87%AA%20%F0%9F%93%BA%20%5B17.0%20Mbps%5D%20DE%20Germany
+trojan://hgjkkjk66-vpnjantit.com@13.143.171.36:8443?security=tls&sni=be1.vpnjantit.com&type=tcp&headerType=none#%F0%9F%87%A9%F0%9F%87%AA%20%F0%9F%93%BA%20%5B14.8%20Mbps%5D%20DE%20Germany
