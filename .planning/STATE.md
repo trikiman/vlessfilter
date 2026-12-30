@@ -2,7 +2,7 @@
 gsd_state_version: 1.0
 milestone: v2.3.0
 milestone_name: subscription-95-in-client
-status: in-progress
+status: closed
 last_updated: "2026-08-20T12:10:00Z"
 last_activity: 2026-12-24 -- allcountry: RU-usable subscription built from sources that verify inside Russia; 71/73 alive from the home line (see .planning/notes/2026-12-24-allcountry.md).
 progress:
@@ -138,3 +138,12 @@ README-генераторе. Гист allcountry — 73 ключа, 71/73 жив
       reading its ms: `149.22.95.183:443` (survived both the operator's v2rayN run
       and the bridge, alive 146ms). Only CI cannot answer this.
 - [ ] Verify the cron change recovered fired slots (count over 24h).
+
+
+## Закрытие проекта — 2026-12-30
+
+- **Статус:** CLOSED WITH GAPS (`gaps_found`).
+- **Основание:** прямое указание владельца 30.12.2026 «нужно закрыть все проекты».
+- **На момент закрытия:** фазы 3/7, требования 0/11.
+- **Аудит:** `.planning/milestones/v2.3.0-CLOSURE-2026-12-30.md`.
+- **Важно:** цель милстоуна не выдаётся за выполненную; незакрытые пункты перечислены в аудите.

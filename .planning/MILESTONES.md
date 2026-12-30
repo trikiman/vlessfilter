@@ -1,5 +1,10 @@
 # Shipped Milestones
 
+## v2.3.0 subscription-95-in-client (CLOSED WITH GAPS: 2026-12-30; 0/11 requirements; audit gaps_found)
+
+Закрыто 2026-12-30: CLOSED WITH GAPS; фазы 3/7, требования 0/11. Аудит: `.planning/milestones/v2.3.0-CLOSURE-2026-12-30.md`.
+
+
 | Version | Name | Shipped | Note |
 |---------|------|---------|------|
 | v1.0 | MVP End-to-End | 2026-05-15 | fetch → test → select → publish |

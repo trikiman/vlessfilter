@@ -1,5 +1,7 @@
 # Roadmap: VlessFilter
 
+> **Закрыт 2026-12-30: CLOSED WITH GAPS (`gaps_found`).** Фазы 3/7, требования 0/11. [Аудит](milestones/v2.3.0-CLOSURE-2026-12-30.md).
+
 ## Overview
 
 VlessFilter goes from "empty repo + a list of subscription URLs" to "self-updating top-3-per-country VLESS subscription published from an ephemeral VPS or a GitHub Action". Phase 1 proves the pipeline works locally on Linux, Phase 2 makes it survive a 60-minute auto-deleting VPS with no manual intervention, and Phase 3 ships the GitHub Action / docs / release machinery.
@@ -87,7 +89,7 @@ Phases execute in numeric order: 1 → 2 → 3
 | 1. MVP End-to-End | 2/2 | ✅ Complete | 2026-05-14 |
 | 2. Ephemeral-VPS Hardening | 2/2 | ✅ Complete | 2026-05-15 |
 | 3. CI + Polish | 2/2 | ✅ Complete | 2026-05-15 |
-| 4. Multi-attempt Liveness | 0/1 | 🚧 Active | — |
+| 4. Multi-attempt Liveness | 0/1 | ⚠️ Active | — |
 | 5. `--profile dev` Fast Iteration | 0/1 | ⏳ Planned | — |
 | 6. Country Cross-Validation | 0/1 | ⏳ Planned | — |
 | 7. Auto-Accuracy Probe | 0/1 | ⏳ Planned | — |
