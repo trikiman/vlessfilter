@@ -20,7 +20,7 @@ Specific country:
 https://raw.githubusercontent.com/trikiman/vlessfilter/main/subs/vless/<CC>.txt
 ```
 
-Rotating exits: `subs/vless/rotating.txt` (1 configs)
+Rotating exits: `subs/vless/rotating.txt` (0 configs)
 
 ### VMESS
 
@@ -83,6 +83,14 @@ https://raw.githubusercontent.com/trikiman/vlessfilter/main/subs/<CC>.txt
 ```
 
 Rotating exits (all protocols): `subs/rotating.txt`
+
+### Russia-usable subscription (allcountry)
+
+Built only from sources that verify their keys from inside Russia, refreshed every 30 min. The lists above are measured from a GitHub runner and are largely dead behind TSPU; this one is not.
+
+```
+https://raw.githubusercontent.com/trikiman/vlessfilter/main/subs/allcountry.txt
+```
 
 ## Stability filter
 
@@ -186,40 +194,70 @@ cron may fail under Termux — use `termux-job-scheduler --period-ms 21600000 --
 
 | Country | Top latency (ms) | Median speed (Mbps) | Keys |
 |---------|------------------|---------------------|------|
-| 🇨🇦 CA | 107 | 156.1 | 1 |
-| 🇨🇭 CH | 476 | 28.9 | 1 |
-| 🇩🇪 DE | 1278 | 18.7 | 2 |
-| 🇪🇸 ES | 395 | 32.5 | 1 |
-| 🇫🇮 FI | 349 | 47.1 | 2 |
-| 🇫🇷 FR | 369 | 64.1 | 3 |
-| 🇬🇧 GB | 250 | 21.5 | 1 |
-| 🇯🇵 JP | 648 | 34.8 | 3 |
-| 🇳🇱 NL | 883 | 29.7 | 2 |
-| 🇵🇱 PL | 437 | 43.1 | 2 |
-| 🇸🇬 SG | 1027 | 24.7 | 1 |
-| 🇹🇷 TR | 1275 | 24.0 | 2 |
-| 🇺🇸 US | 107 | 105.4 | 3 |
-| 🇻🇳 VN | 1188 | 18.2 | 2 |
+| 🇦🇹 AT | 721 | 21.0 | 1 |
+| 🇨🇦 CA | 220 | 126.4 | 1 |
+| 🇨🇭 CH | 465 | 42.7 | 2 |
+| 🇩🇪 DE | 449 | 53.0 | 3 |
+| 🇪🇸 ES | 422 | 50.0 | 3 |
+| 🇫🇮 FI | 538 | 43.6 | 3 |
+| 🇫🇷 FR | 407 | 58.4 | 3 |
+| 🇬🇧 GB | 435 | 31.5 | 2 |
+| 🇭🇰 HK | 759 | 17.0 | 2 |
+| 🇮🇳 IN | 1198 | 21.2 | 1 |
+| 🇮🇹 IT | 676 | 28.5 | 1 |
+| 🇯🇵 JP | 600 | 40.6 | 2 |
+| 🇱🇻 LV | 668 | 20.4 | 1 |
+| 🇳🇱 NL | 448 | 54.6 | 3 |
+| 🇵🇱 PL | 620 | 22.9 | 1 |
+| 🇵🇹 PT | 443 | 52.3 | 1 |
+| 🇸🇪 SE | 504 | 36.1 | 2 |
+| 🇸🇬 SG | 882 | 20.2 | 3 |
+| 🇹🇷 TR | 779 | 32.7 | 1 |
+| 🇺🇸 US | 37 | 275.4 | 3 |
 
-**Rotating-exit pool:** 1 configs in `subs/vless/rotating.txt`
+**Rotating-exit pool:** 0 configs in `subs/vless/rotating.txt`
 
 ## VMESS — top 3 per country (stable only)
 
 | Country | Top latency (ms) | Median speed (Mbps) | Keys |
 |---------|------------------|---------------------|------|
-| 🇦🇹 AT | 463 | 46.6 | 2 |
-| 🇧🇬 BG | 469 | 52.5 | 1 |
-| 🇨🇦 CA | 118 | 230.5 | 1 |
-| 🇩🇪 DE | 353 | 59.3 | 3 |
-| 🇫🇷 FR | 364 | 68.7 | 3 |
-| 🇬🇧 GB | 333 | 12.9 | 1 |
-| 🇭🇰 HK | 844 | 29.4 | 2 |
-| 🇯🇵 JP | 639 | 25.2 | 3 |
-| 🇰🇷 KR | 559 | 25.3 | 3 |
-| 🇳🇱 NL | 358 | 70.5 | 1 |
-| 🇸🇪 SE | 524 | 51.8 | 3 |
-| 🇸🇬 SG | 711 | 27.9 | 3 |
-| 🇺🇸 US | 42 | 143.4 | 3 |
+| 🇦🇹 AT | 570 | 31.1 | 2 |
+| 🇦🇺 AU | 737 | 31.6 | 1 |
+| 🇧🇪 BE | 438 | 57.2 | 3 |
+| 🇧🇷 BR | 552 | 42.2 | 3 |
+| 🇨🇦 CA | 67 | 178.6 | 3 |
+| 🇨🇭 CH | 461 | 22.6 | 3 |
+| 🇨🇱 CL | 532 | 47.6 | 1 |
+| 🇨🇴 CO | 349 | 32.1 | 1 |
+| 🇩🇪 DE | 419 | 59.2 | 3 |
+| 🇩🇰 DK | 419 | 59.1 | 2 |
+| 🇪🇸 ES | 440 | 27.5 | 3 |
+| 🇫🇮 FI | 497 | 34.1 | 2 |
+| 🇫🇷 FR | 417 | 58.0 | 3 |
+| 🇬🇧 GB | 373 | 64.5 | 3 |
+| 🇬🇷 GR | 624 | 40.1 | 2 |
+| 🇭🇰 HK | 751 | 30.7 | 3 |
+| 🇭🇺 HU | 548 | 22.0 | 1 |
+| 🇮🇪 IE | 516 | 21.3 | 1 |
+| 🇮🇱 IL | 565 | 40.8 | 2 |
+| 🇮🇹 IT | 465 | 50.2 | 3 |
+| 🇯🇵 JP | 445 | 39.1 | 3 |
+| 🇰🇷 KR | 663 | 37.0 | 3 |
+| 🇲🇽 MX | 188 | 64.6 | 3 |
+| 🇲🇾 MY | 975 | 25.4 | 2 |
+| 🇳🇬 NG | 1095 | 30.0 | 1 |
+| 🇳🇱 NL | 420 | 24.3 | 3 |
+| 🇳🇴 NO | 767 | 38.8 | 1 |
+| 🇳🇿 NZ | 755 | 30.7 | 3 |
+| 🇵🇱 PL | 467 | 50.8 | 2 |
+| 🇵🇹 PT | 546 | 47.0 | 1 |
+| 🇷🇴 RO | 522 | 23.0 | 2 |
+| 🇸🇪 SE | 575 | 41.2 | 3 |
+| 🇸🇬 SG | 789 | 31.1 | 3 |
+| 🇹🇭 TH | 932 | 24.7 | 1 |
+| 🇺🇦 UA | 615 | 19.3 | 1 |
+| 🇺🇸 US | 24 | 257.3 | 3 |
+| 🇿🇦 ZA | 950 | 25.5 | 3 |
 
 **Rotating-exit pool:** 0 configs in `subs/vmess/rotating.txt`
 
@@ -227,7 +265,7 @@ cron may fail under Termux — use `termux-job-scheduler --period-ms 21600000 --
 
 | Country | Top latency (ms) | Median speed (Mbps) | Keys |
 |---------|------------------|---------------------|------|
-| 🇸🇬 SG | 892 | 13.5 | 1 |
+| 🇸🇬 SG | 798 | 30.0 | 1 |
 
 **Rotating-exit pool:** 0 configs in `subs/trojan/rotating.txt`
 
@@ -235,17 +273,40 @@ cron may fail under Termux — use `termux-job-scheduler --period-ms 21600000 --
 
 | Country | Top latency (ms) | Median speed (Mbps) | Keys |
 |---------|------------------|---------------------|------|
-| 🇨🇦 CA | 435 | 17.5 | 1 |
-| 🇩🇪 DE | 365 | 51.0 | 2 |
-| 🇬🇧 GB | 355 | 42.4 | 3 |
-| 🇯🇵 JP | 417 | 32.9 | 2 |
-| 🇰🇷 KR | 477 | 40.3 | 1 |
-| 🇳🇱 NL | 363 | 26.3 | 2 |
-| 🇸🇬 SG | 599 | 31.3 | 1 |
-| 🇺🇸 US | 90 | 134.0 | 3 |
+| 🇦🇹 AT | 522 | 36.8 | 3 |
+| 🇦🇺 AU | 435 | 46.0 | 1 |
+| 🇧🇪 BE | 432 | 47.4 | 3 |
+| 🇧🇷 BR | 487 | 40.1 | 3 |
+| 🇨🇦 CA | 189 | 101.7 | 3 |
+| 🇨🇭 CH | 444 | 38.0 | 3 |
+| 🇩🇪 DE | 408 | 47.2 | 3 |
+| 🇪🇸 ES | 429 | 45.0 | 3 |
+| 🇫🇷 FR | 410 | 44.1 | 3 |
+| 🇬🇧 GB | 382 | 50.1 | 3 |
+| 🇭🇰 HK | 487 | 39.0 | 2 |
+| 🇮🇱 IL | 506 | 37.6 | 1 |
+| 🇮🇸 IS | 634 | 32.0 | 1 |
+| 🇮🇹 IT | 450 | 44.1 | 3 |
+| 🇯🇵 JP | 334 | 54.8 | 3 |
+| 🇰🇷 KR | 396 | 48.9 | 3 |
+| 🇲🇽 MX | 150 | 124.6 | 1 |
+| 🇲🇾 MY | 600 | 32.8 | 1 |
+| 🇳🇬 NG | 695 | 25.6 | 2 |
+| 🇳🇱 NL | 404 | 45.8 | 3 |
+| 🇳🇿 NZ | 422 | 46.0 | 1 |
+| 🇵🇪 PE | 544 | 43.3 | 1 |
+| 🇵🇱 PL | 486 | 32.5 | 2 |
+| 🇵🇹 PT | 464 | 36.4 | 2 |
+| 🇷🇴 RO | 522 | 30.0 | 2 |
+| 🇸🇪 SE | 465 | 41.8 | 3 |
+| 🇸🇬 SG | 527 | 36.5 | 3 |
+| 🇹🇷 TR | 530 | 37.2 | 1 |
+| 🇺🇦 UA | 712 | 12.9 | 1 |
+| 🇺🇸 US | 34 | 536.9 | 3 |
+| 🇻🇳 VN | 816 | 14.0 | 1 |
 
 **Rotating-exit pool:** 0 configs in `subs/ss/rotating.txt`
 
 _Generated by [vlessfilter](https://github.com/trikiman/vlessfilter). Source list: `sources.yaml`._
 
-<!-- last-tested: 2026-12-15T18:05:48Z -->
+<!-- last-tested: 2027-01-01T20:02:57Z -->
