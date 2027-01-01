@@ -1,2 +1,4 @@
-trojan://hgjkkjk66-vpnjantit.com@13.143.171.36:8443?security=tls&sni=be1.vpnjantit.com&type=tcp&headerType=none#%F0%9F%87%A9%F0%9F%87%AA%20%F0%9F%8E%AC%20%5B58.1%20Mbps%5D%20DE%20Germany
-trojan://hgjkkjk66-vpnjantit.com@be1.vpnjantit.com:8443?security=tls&sni=be1.vpnjantit.com&type=tcp&headerType=none#%F0%9F%87%A9%F0%9F%87%AA%20%F0%9F%8E%AC%20%5B38.0%20Mbps%5D%20DE%20Germany
+trojan://hgjkkjk66-vpnjantit.com@be1.vpnjantit.com:8443?security=tls&sni=be1.vpnjantit.com&type=tcp&headerType=none#%F0%9F%87%A9%F0%9F%87%AA%20%F0%9F%8E%AC%20%5B26.1%20Mbps%5D%20DE%20Germany
+trojan://hgjkkjk66-vpnjantit.com@13.143.171.36:8443?allowInsecure=0&sni=be1.vpnjantit.com#%F0%9F%87%A9%F0%9F%87%AA%20%F0%9F%8E%AC%20%5B37.7%20Mbps%5D%20DE%20Germany
+trojan://sshs8_6481354771@86.38.247.109:2087?security=tls&sni=ul-singapore1.09vpn.com&fp=&type=tcp#%F0%9F%87%B8%F0%9F%87%AC%20%F0%9F%93%BA%20%5B22.3%20Mbps%5D%20SG%20Singapore
+trojan://UX82473651@45.135.228.80:443?security=tls&fp=chrome&sni=faithful-lemming.otter826.click#%F0%9F%87%B8%F0%9F%87%AC%20%F0%9F%93%BA%20%5B15.3%20Mbps%5D%20SG%20Singapore
