@@ -1,1 +1,7 @@
-trojan://UX82473651@45.135.228.80:443?security=tls&fp=chrome&sni=faithful-lemming.otter826.click#%F0%9F%87%B8%F0%9F%87%AC%20%F0%9F%8E%AC%20%5B30.0%20Mbps%5D%20SG%20Singapore
+trojan://74480619-b6a8-4ab8-94e1-1132fc18b2fa@185.18.250.252:443?sni=unnes.ac.id.r3xxe.eu.cc&type=ws&path=/au-mt&host=unnes.ac.id.r3xxe.eu.cc#%F0%9F%87%A6%F0%9F%87%BA%20%F0%9F%8E%AC%20%5B26.2%20Mbps%5D%20AU%20Australia
+trojan://74480619-b6a8-4ab8-94e1-1132fc18b2fa@104.16.72.70:443?sni=unnes.ac.id.r3xxe.eu.cc&type=ws&path=/au-mt&fp=chrome#%F0%9F%87%A6%F0%9F%87%BA%20%F0%9F%8E%AC%20%5B25.6%20Mbps%5D%20AU%20Australia
+trojan://ff5aeddc-8fea-4d17-b504-1a9fdacca802@45.130.125.160:443?sni=go.appsflyer.com.r3xxe.eu.cc&type=ws&path=/br-orcl&fp=chrome#%F0%9F%87%A7%F0%9F%87%B7%20%F0%9F%93%BA%20%5B20.7%20Mbps%5D%20BR%20Brazil
+trojan://hgjkkjk66-vpnjantit.com@13.143.171.36:8443?security=tls&sni=be1.vpnjantit.com&type=tcp#%F0%9F%87%A9%F0%9F%87%AA%20%F0%9F%8E%AC%20%5B52.5%20Mbps%5D%20DE%20Germany
+trojan://hgjkkjk66-vpnjantit.com@be1.vpnjantit.com:8443?security=tls&sni=be1.vpnjantit.com&type=tcp&headerType=none#%F0%9F%87%A9%F0%9F%87%AA%20%F0%9F%93%BA%20%5B12.4%20Mbps%5D%20DE%20Germany
+trojan://T2B2FJevL0C-WrKN0h_pbWaA4-gmy-_G@177.202.92.42:56443?security=tls&sni=nlgpr.cryposikel.ru&fp=qq&type=ws&path=%2Ftrojan#%F0%9F%87%B3%F0%9F%87%B1%20%F0%9F%8E%AC%20%5B34.3%20Mbps%5D%20NL%20Netherlands
+trojan://UX82473651@45.135.228.80:443?security=tls&insecure=0&headerType=none&type=tcp&allowInsecure=0&sni=faithful-lemming.otter826.click#%F0%9F%87%B8%F0%9F%87%AC%20%F0%9F%8E%AC%20%5B27.4%20Mbps%5D%20SG%20Singapore

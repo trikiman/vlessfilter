@@ -1,1 +1,1 @@
-trojan://5U7REMJj-c9nDNYgsn7raMt3hPL4YKPm@46.182.24.216:35251?security=tls&sni=edge-k7n4p9w2.secured-by-tenzo.sbs&alpn=h2%2Chttp%2F1.1&fp=edge#%F0%9F%87%B3%F0%9F%87%B1%20%F0%9F%8E%AC%20%5B32.3%20Mbps%5D%20NL%20Netherlands
+trojan://T2B2FJevL0C-WrKN0h_pbWaA4-gmy-_G@177.202.92.42:56443?security=tls&sni=nlgpr.cryposikel.ru&fp=qq&type=ws&path=%2Ftrojan#%F0%9F%87%B3%F0%9F%87%B1%20%F0%9F%8E%AC%20%5B34.3%20Mbps%5D%20NL%20Netherlands
