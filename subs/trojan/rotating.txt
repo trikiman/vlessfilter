@@ -1,2 +1,0 @@
-trojan://c08498df-c401-4371-b517-159ccd497137@104.16.63.45:2053?security=tls&sni=vota-hp92.kabe-j644wz.workers.dev&fp=random&type=ws&path=%2Fstream%2FDEVCOP%2F159ccd497137%2Floc-3%3Fed%3D2048&host=vota-hp92.kabe-j644wz.workers.dev#%F0%9F%8C%90%20ROTATING
-trojan://ec1fa47d-4eac-4b3f-8cae-4a2982d43e2f@www.wto.org:8443?allowInsecure=1&sni=jiangjc.pages.dev&type=ws&host=jiangjc.pages.dev&path=/#%F0%9F%8C%90%20ROTATING
