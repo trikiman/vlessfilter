@@ -61,9 +61,7 @@ SOURCES: list[tuple[str, str, set[str]]] = [
     ("crhopper",                    # 14/22
      "https://raw.githubusercontent.com/Agumuzi/crhopper/main/CR-Hopper.txt",
      {"ss", "vless", "vmess", "trojan"}),
-    ("v2rayagsub",                  # 13/25
-     "https://raw.githubusercontent.com/alireza-spec/V2rayAGsub/main/sub.txt",
-     {"ss", "vless", "vmess", "trojan"}),
+    # v2rayagsub: 404 since 2027-01-01 (repo deleted)
     # tjtamx: 404 since 2026-12-30 (repo deleted)
     ("0xradikal",                   # 2/25
      "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/top100.txt",
